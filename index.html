@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mi Página | Sitio de ejemplo</title>
+  <meta name="description" content="Descripción breve de la página para SEO." />
+  <meta name="theme-color" content="#0ea5e9" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg: #0b0f1a; /* fondo base */
+      --card: #0f172a; /* contenedores */
+      --text: #e2e8f0; /* texto principal */
+      --muted:#94a3b8; /* texto secundario */
+      --brand:#0ea5e9; /* acento */
+      --brand-2:#22d3ee; /* acento secundario */
+      --radius: 16px;
+      --shadow: 0 10px 30px rgba(2, 6, 23, .35);
+      --maxw: 1100px;
+    }
+    * { box-sizing: border-box; }
+    html,body{ height:100%; }
+    body{
+      margin:0; font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif;
+      color:var(--text); background: radial-gradient(1200px 600px at 10% -10%, rgba(34,211,238,.08), transparent 40%),
+              radial-gradient(800px 500px at 90% 10%, rgba(14,165,233,.12), transparent 35%),
+              var(--bg);
+    }
+    a{ color:inherit; text-decoration: none; }
+    .container{ width: 100%; max-width: var(--maxw); margin-inline: auto; padding: 0 20px; }
+
+    /* NAV */
+    header{ position: sticky; top:0; z-index: 50; backdrop-filter: blur(8px); background: rgba(11,15,26,.6); border-bottom: 1px solid rgba(148,163,184,.12); }
+    .nav{ display:flex; align-items:center; justify-content: space-between; height:64px; }
+    .brand{ display:flex; align-items:center; gap:10px; font-weight:700; letter-spacing:.2px; }
+    .brand-logo{ width:28px; height:28px; border-radius:8px; background: linear-gradient(135deg,var(--brand),var(--brand-2)); box-shadow: var(--shadow); }
+    nav ul{ display:flex; list-style:none; gap:18px; padding:0; margin:0; }
+    nav a{ color:var(--muted); font-weight:600; padding:8px 10px; border-radius:10px; }
+    nav a:hover{ color:white; background: rgba(148,163,184,.12); }
+    .cta{ display:inline-flex; align-items:center; gap:8px; border-radius: 999px; padding:10px 16px; font-weight:700; background: linear-gradient(135deg, var(--brand), var(--brand-2)); color:#001018; box-shadow: var(--shadow); }
+
+    /* HERO */
+    .hero{ padding: 72px 0 48px; }
+    .hero-wrap{ display:grid; grid-template-columns: 1.1fr .9fr; gap: 28px; align-items: center; }
+    .eyebrow{ color: var(--brand-2); font-weight:700; letter-spacing:.12em; text-transform: uppercase; font-size: .8rem; }
+    h1{ font-size: clamp(32px, 5vw, 50px); line-height: 1.05; margin: 10px 0 12px; }
+    .lead{ font-size: clamp(16px, 2vw, 18px); color: var(--muted); max-width: 56ch; }
+    .hero-actions{ display:flex; gap:12px; margin-top: 22px; flex-wrap: wrap; }
+    .btn{ display:inline-flex; align-items:center; gap:8px; padding:12px 18px; border-radius: 12px; font-weight:700; border:1px solid rgba(148,163,184,.2); background: #0b1323; color:#e2e8f0; }
+    .btn:hover{ border-color: rgba(148,163,184,.35); }
+    .card{
+      background: linear-gradient(180deg, rgba(34,211,238,.06), transparent 160px), var(--card);
+      border: 1px solid rgba(148,163,184,.14);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 18px;
+    }
+    .hero-illus{ aspect-ratio: 4/3; border-radius: var(--radius); overflow: hidden; position: relative; }
+    .hero-illus::before{
+      content:""; position:absolute; inset:0;
+      background: radial-gradient(600px 300px at 70% -10%, rgba(14,165,233,.18), transparent 60%);
+    }
+    .hero-illus img{ width: 100%; height: 100%; object-fit: cover; display:block; filter: saturate(1.05) contrast(1.05); }
+
+    /* FEATURES */
+    .section{ padding: 56px 0; }
+    .section h2{ font-size: clamp(26px, 4vw, 36px); margin:0 0 10px; }
+    .section p{ color: var(--muted); max-width: 70ch; }
+    .grid{ display:grid; gap:18px; grid-template-columns: repeat(3, 1fr); margin-top: 24px; }
+    .feature h3{ margin: 10px 0 6px; font-size: 18px; }
+    .feature p{ color: var(--muted); font-size: 15px; }
+
+    /* CONTACTO */
+    .contact{ display:grid; gap:20px; grid-template-columns: 1.1fr .9fr; align-items: start; }
+    label{ display:block; font-weight:600; margin-bottom:6px; }
+    input, textarea{ width:100%; padding:12px 14px; border-radius: 12px; border:1px solid rgba(148,163,184,.25); background:#0b1323; color:var(--text); }
+    textarea{ min-height: 120px; resize: vertical; }
+    form .btn{ background: linear-gradient(135deg, var(--brand), var(--brand-2)); color:#001018; border:none; }
+
+    /* FOOTER */
+    footer{ border-top: 1px solid rgba(148,163,184,.12); color: var(--muted); padding: 24px 0 48px; }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px){
+      .hero-wrap, .contact{ grid-template-columns: 1fr; }
+    }
+    @media (max-width: 720px){
+      nav ul{ display:none; }
+      .grid{ grid-template-columns: 1fr; }
+      .hero{ padding-top: 48px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- NAV -->
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#home">
+        <span class="brand-logo" aria-hidden="true"></span>
+        <span>MiMarca</span>
+      </a>
+      <nav aria-label="Principal">
+        <ul>
+          <li><a href="#caracteristicas">Características</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+          <li><a class="cta" href="#">Empezar</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <main id="home" class="hero">
+    <div class="container hero-wrap">
+      <section>
+        <p class="eyebrow">Nuevo • Simple • Potente</p>
+        <h1>Una landing moderna para mostrar tu producto o servicio</h1>
+        <p class="lead">Plantilla base con buenas prácticas: diseño responsive, semántica, accesibilidad y estilo oscuro elegante. Editá textos, colores y enlaces a tu gusto.</p>
+        <div class="hero-actions">
+          <a class="cta" href="#contacto">Hablemos</a>
+          <a class="btn" href="#caracteristicas">Ver características</a>
+        </div>
+      </section>
+      <aside class="card hero-illus" aria-label="Ilustración">
+        <img src="https://images.unsplash.com/photo-1557683316-973673baf926?q=80&w=1600&auto=format&fit=crop" alt="Fondo abstracto con degradados" />
+      </aside>
+    </div>
+  </main>
+
+  <!-- FEATURES -->
+  <section id="caracteristicas" class="section">
+    <div class="container">
+      <h2>Características clave</h2>
+      <p>Listo para personalizar: cambiá la paleta, sumá secciones o integrá tu framework favorito.</p>
+      <div class="grid">
+        <article class="card feature">
+          <h3>Rápida y liviana</h3>
+          <p>HTML + CSS plano, sin dependencias. Ideal como base para cualquier proyecto.</p>
+        </article>
+        <article class="card feature">
+          <h3>SEO & Accesibilidad</h3>
+          <p>Metaetiquetas, jerarquías correctas y contraste adecuado para una mejor experiencia.</p>
+        </article>
+        <article class="card feature">
+          <h3>Responsive</h3>
+          <p>Diseño fluido con grillas que se adaptan a móvil, tablet y escritorio.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section id="contacto" class="section">
+    <div class="container contact">
+      <div>
+        <h2>Contactanos</h2>
+        <p>¿Tenés un proyecto? Completa el formulario y te escribimos.</p>
+        <form action="#" method="post" class="card" aria-label="Formulario de contacto">
+          <div>
+            <label for="nombre">Nombre</label>
+            <input id="nombre" name="nombre" type="text" placeholder="Tu nombre" required>
+          </div>
+          <div style="margin-top:12px;">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" placeholder="tunombre@correo.com" required>
+          </div>
+          <div style="margin-top:12px;">
+            <label for="mensaje">Mensaje</label>
+            <textarea id="mensaje" name="mensaje" placeholder="Contame sobre tu idea..."></textarea>
+          </div>
+          <div style="margin-top:14px; display:flex; gap:10px; align-items:center;">
+            <button class="btn" type="submit">Enviar</button>
+            <small class="muted">Te respondemos a la brevedad.</small>
+          </div>
+        </form>
+      </div>
+      <aside class="card" aria-label="Datos de contacto">
+        <h3 style="margin:0 0 10px;">Datos</h3>
+        <p style="color:var(--muted); margin:0 0 12px;">Podés ubicarnos en:</p>
+        <ul style="list-style:none; padding:0; margin:0; display:grid; gap:8px;">
+          <li>📍 Calle Falsa 123, Ciudad</li>
+          <li>📞 +51 999 999 999</li>
+          <li>✉️ hola@tusitio.com</li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container" style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
+      <small>© <span id="year"></span> MiMarca. Todos los derechos reservados.</small>
+      <div style="display:flex; gap:12px;">
+        <a href="#">Privacidad</a>
+        <a href="#">Términos</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Año dinámico en el footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
